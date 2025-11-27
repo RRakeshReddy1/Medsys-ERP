@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medsys ERP - Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <h1>Medsys ERP</h1>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Medsys</div>
+    <nav class="nav">
+      <button data-target="dashboard" onclick="show('dashboard')" class="active">Dashboard</button>
+      <button data-target="registration" onclick="show('registration')">Registration</button>
+      <button data-target="appointment" onclick="show('appointment')">Appointment</button>
+      <button data-target="stock" onclick="show('stock')">Medical Stock</button>
+      <button data-target="payments" onclick="show('payments')">Payments</button>
+      <button data-target="reports" onclick="show('reports')">Reports</button>
+    </nav>
+  </aside>
+  <main class="content">
+    <section id="dashboard" class="page">
+      <div class="card">
+        <h2>Dashboard</h2>
+        <div class="grid">
+          <div class="stat card"><strong>Patients</strong><div id="statPatients">0</div></div>
+          <div class="stat card"><strong>Appointments</strong><div id="statAppointments">0</div></div>
+          <div class="stat card"><strong>Payments</strong><div id="statPayments">0</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Recent Activities</h3>
+        <p id="recent">No recent activity yet.</p>
+      </div>
+    </section>
+
+    <section id="registration" class="page" style="display:none">
+      <div class="card">
+        <h2>Patient Registration</h2>
+        <form id="regForm" onsubmit="event.preventDefault(); registerPatient();">
+          <label>Full Name</label><input id="regName" required>
+          <label>Age</label><input id="regAge" type="number" required>
+          <label>Gender</label><select id="regGender"><option>Male</option><option>Female</option><option>Other</option></select>
+          <label>Mobile</label><input id="regMobile" required>
+          <button class="btn" type="submit">Register Patient</button>
+        </form>
+        <p id="regMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Registered Patients</h3>
+        <table class="table"><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Mobile</th></tr></thead><tbody id="patientsList"></tbody></table>
+      </div>
+    </section>
+
+    <section id="appointment" class="page" style="display:none">
+      <div class="card">
+        <h2>Book Appointment</h2>
+        <form id="aptForm" onsubmit="event.preventDefault(); bookAppointment();">
+          <label>Patient Name</label><input id="aptPatient" required>
+          <label>Doctor Name</label><input id="aptDoctor" required>
+          <label>Date</label><input id="aptDate" type="date" required>
+          <button class="btn" type="submit">Book Appointment</button>
+        </form>
+        <p id="aptMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Appointments</h3>
+        <table class="table"><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th></tr></thead><tbody id="aptList"></tbody></table>
+      </div>
+    </section>
+
+    <section id="stock" class="page" style="display:none">
+      <div class="card">
+        <h2>Medical Shop - Inventory</h2>
+        <form id="stockForm" onsubmit="event.preventDefault(); addStock();">
+          <label>Medicine Name</label><input id="medName" required>
+          <label>Quantity</label><input id="medQty" type="number" required>
+          <label>Price (₹)</label><input id="medPrice" type="number" required>
+          <button class="btn" type="submit">Add to Stock</button>
+        </form>
+        <p id="stockMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Stock List</h3>
+        <table class="table"><thead><tr><th>ID</th><th>Name</th><th>Qty</th><th>Price</th></tr></thead><tbody id="stockList"></tbody></table>
+      </div>
+    </section>
+
+    <section id="payments" class="page" style="display:none">
+      <div class="card">
+        <h2>Patient Payments</h2>
+        <form id="payForm" onsubmit="event.preventDefault(); makePayment();">
+          <label>Patient Name</label><input id="payName" required>
+          <label>Amount (₹)</label><input id="payAmount" type="number" required>
+          <label>Payment Mode</label><select id="payMode"><option>UPI</option><option>Cash</option><option>Card</option></select>
+          <button class="btn" type="submit">Make Payment</button>
+        </form>
+        <p id="payMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Payments</h3>
+        <table class="table"><thead><tr><th>ID</th><th>Patient</th><th>Amount</th><th>Mode</th></tr></thead><tbody id="paymentsList"></tbody></table>
+      </div>
+    </section>
+
+    <section id="reports" class="page" style="display:none">
+      <div class="card"><h2>Reports</h2><p>Simple reports summary.</p></div>
+    </section>
+
+    <div class="footer">Medsys ERP • Demo Application</div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+// small updater for dashboard stats
+setInterval(()=>{
+  const patients = JSON.parse(localStorage.getItem('patients')||'[]').length;
+  const appts = JSON.parse(localStorage.getItem('appointments')||'[]').length;
+  const pays = JSON.parse(localStorage.getItem('payments')||'[]').length;
+  document.getElementById('statPatients').textContent = patients;
+  document.getElementById('statAppointments').textContent = appts;
+  document.getElementById('statPayments').textContent = pays;
+},500);
+</script>
+</body>
+</html>
